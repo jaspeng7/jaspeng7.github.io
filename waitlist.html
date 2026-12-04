@@ -30,111 +30,148 @@
   --quiet: #8b9687;
   --light: #b1c6a2;
   --error: #e3a79c;
-  --gutter: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  /* One unit of the Paper artboard. Phone: 390 x 844. Every size below is a multiple of it,
+     so the page keeps the drawn proportions on any screen. */
+  --u: clamp(0.82px, min(100vw / 390, 100svh / 844), 1.3px);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--night); color: var(--mist);
-  font: 400 17px/1.55 "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+body { margin: 0; background: #070908; color: var(--mist);
+  font: 400 calc(var(--u) * 16)/1.5 "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--light); outline-offset: 3px; border-radius: 8px; }
-.page { position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; }
-.nav { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between;
-  padding: max(24px, env(safe-area-inset-top)) var(--gutter) 24px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none;
-  font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
-.brand img { width: 32px; height: 32px; border-radius: 9px; }
-.platform { display: none; font-weight: 500; font-size: 15px; }
-.hero { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 40px var(--gutter) 150px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 8px 16px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
-  color: #d5ddd0; font-weight: 500; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
-.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--light); }
-h1 { margin: 0 0 22px; color: var(--ink); font: 400 clamp(44px, 12.8vw, 88px)/1.02 "Instrument Serif", Georgia, serif;
-  letter-spacing: -0.02em; }
-h1 em { color: var(--light); font-style: italic; }
-.lead { margin: 0 0 30px; max-width: 560px; font-size: clamp(17px, 2vw, 18px); line-height: 1.55; text-wrap: pretty; }
-form { width: 100%; max-width: 460px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.field { display: flex; align-items: center; height: 58px; padding: 5px 5px 5px 22px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(16, 22, 17, 0.72); }
-.field:focus-within { border-color: var(--light); }
-input[type="email"] { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; background: none;
-  color: var(--ink); font: inherit; font-size: 16px; }
-input[type="email"]:focus-visible { outline: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Phone (Paper "Phone R1") ---------- */
+.stage { position: relative; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; }
+.stage::before, .stage::after { content: ""; position: absolute; width: calc(var(--u) * 420); height: calc(var(--u) * 420);
+  border-radius: 50%; pointer-events: none; }
+.stage::before { left: calc(50% - var(--u) * 45); top: calc(var(--u) * -180);
+  background: radial-gradient(circle, rgba(127, 165, 120, 0.22) 0%, rgba(40, 70, 46, 0.12) 45%, rgba(7, 9, 8, 0) 70%); }
+.stage::after { left: calc(50% - var(--u) * 395); top: calc(100% - var(--u) * 204);
+  background: radial-gradient(circle, rgba(127, 165, 120, 0.16) 0%, rgba(40, 70, 46, 0.08) 45%, rgba(7, 9, 8, 0) 70%); }
+.nav { display: none; }
+.hero { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: calc(var(--u) * 40) max(calc(var(--u) * 24), env(safe-area-inset-left), env(safe-area-inset-right)) calc(var(--u) * 84); }
+.tile { width: calc(var(--u) * 56); height: calc(var(--u) * 56); border-radius: calc(var(--u) * 15); display: block; }
+.badge { margin: calc(var(--u) * 18) 0 0; padding: calc(var(--u) * 7) calc(var(--u) * 12); border-radius: calc(var(--u) * 9);
+  border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.05);
+  color: #e3e7df; font-weight: 500; font-size: calc(var(--u) * 14); line-height: calc(var(--u) * 18); }
+h1 { margin: calc(var(--u) * 30) 0 0; color: var(--ink);
+  font: 400 calc(var(--u) * 46)/calc(var(--u) * 48) "Instrument Serif", Georgia, serif; letter-spacing: -0.02em; }
+h1 em { color: var(--light); font-style: italic; }
+.lead { margin: calc(var(--u) * 14) 0 0; font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 24); text-wrap: pretty; }
+form { width: 100%; max-width: calc(var(--u) * 342); margin-top: calc(var(--u) * 32); }
+.field { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
+input[type="email"] { width: 100%; height: calc(var(--u) * 54); padding: 0 calc(var(--u) * 18); border-radius: calc(var(--u) * 14);
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.08);
+  color: var(--ink); font: inherit; font-size: max(16px, calc(var(--u) * 16)); }
+input[type="email"]:focus-visible { outline: none; border-color: var(--light); }
 input[type="email"]::placeholder { color: var(--quiet); }
-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; padding: 0;
-  border: 0; border-radius: 999px; background: var(--ink); color: var(--night);
-  font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; white-space: nowrap; }
-button .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-button svg { display: block; }
+button { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 10); width: 100%; height: calc(var(--u) * 54);
+  padding: 0; border: 0; border-radius: calc(var(--u) * 14); background: var(--ink); color: var(--night);
+  font: inherit; font-weight: 700; font-size: calc(var(--u) * 16); cursor: pointer; white-space: nowrap; }
+button svg { display: block; width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
 button:active { transform: scale(0.98); }
 button[aria-busy="true"] { opacity: 0.7; cursor: progress; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.note { margin: 14px 0 0; color: var(--quiet); font-size: 14px; }
-.msg { margin: 12px 0 0; font-size: 15px; }
+.msg { margin: calc(var(--u) * 12) 0 0; font-size: calc(var(--u) * 15); }
 .msg:empty { display: none; }
 .msg.error { color: var(--error); }
-.done { display: none; }
-.done h2 { margin: 0 0 6px; color: var(--ink); font: 400 34px/1.1 "Instrument Serif", Georgia, serif; }
+.note { display: none; }
+.follow { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 12); margin: calc(var(--u) * 18) 0 0;
+  font-size: calc(var(--u) * 14); line-height: calc(var(--u) * 18); }
+.follow i { width: 1px; height: calc(var(--u) * 16); background: rgba(255, 255, 255, 0.2); }
+.follow a { display: grid; place-items: center; width: 44px; height: 44px; margin: -12px; color: #e3e7df; }
+.follow svg { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.done { display: none; margin-top: calc(var(--u) * 32); }
+.done h2 { margin: 0 0 calc(var(--u) * 6); color: var(--ink); font: 400 calc(var(--u) * 34)/1.1 "Instrument Serif", Georgia, serif; }
 .done p { margin: 0; }
-.joined form { display: none; }
+.joined form, .joined .follow { display: none; }
 .joined .done { display: block; }
-.ground { position: relative; flex: 1; padding: 96px var(--gutter) 56px; }
-.ground::before { content: ""; position: absolute; z-index: 0; left: 50%; top: -270px; width: min(1000px, 150vw); height: 520px;
-  transform: translateX(-50%); border-radius: 50%; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 70%, rgba(110, 150, 104, 0.38) 0%, rgba(40, 70, 46, 0.22) 40%, rgba(10, 13, 11, 0) 70%); }
-.ground::after { content: ""; position: absolute; z-index: 0; left: 50%; top: 0; width: max(1400px, 195vw); aspect-ratio: 1;
-  transform: translateX(-50%); border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle at 50% 0%, #142018 0%, var(--night) 22%);
-  box-shadow: 0 -1.5px 0 0 rgba(214, 230, 200, 0.95), 0 -6px 18px 0 rgba(177, 198, 162, 0.55),
-    0 -40px 140px 10px rgba(96, 138, 92, 0.38); }
-.points { position: relative; z-index: 1; display: grid; gap: 48px; max-width: 420px; margin: 0 auto; padding: 0; list-style: none; }
-.points h2 { margin: 0 0 6px; color: var(--ink); font: 700 17px/1.25 "Satoshi", system-ui, sans-serif; }
-.points p { margin: 0; font-size: 16px; line-height: 1.5; }
-footer { position: relative; z-index: 1; max-width: 924px; margin: 64px auto 0; padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--quiet); font-size: 14px;
-  display: flex; flex-wrap: wrap; gap: 4px 22px; }
-footer a { display: inline-block; padding: 10px 0; }
-@media (min-width: 560px) {
-  .platform { display: block; }
-  .nav { padding-left: 56px; padding-right: 56px; }
-  .field { height: 60px; padding: 6px 6px 6px 24px; }
-  button { width: auto; padding: 0 24px; }
-  button .label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.legal { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(calc(var(--u) * 28), env(safe-area-inset-bottom));
+  display: flex; justify-content: center; gap: calc(var(--u) * 18); color: var(--quiet); font-size: calc(var(--u) * 13); }
+.legal a { padding: 10px 0; }
+.more { position: relative; padding: calc(var(--u) * 56) calc(var(--u) * 24) calc(var(--u) * 48); background: #070908; }
+.points { display: grid; gap: calc(var(--u) * 40); max-width: calc(var(--u) * 342); margin: 0 auto; padding: 0; list-style: none; }
+.points h2 { margin: 0 0 calc(var(--u) * 6); color: var(--ink); font: 700 calc(var(--u) * 17)/calc(var(--u) * 22) "Satoshi", system-ui, sans-serif; }
+.points p { margin: 0; font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 24); }
+.contact { max-width: calc(var(--u) * 342); margin: calc(var(--u) * 40) auto 0; padding-top: calc(var(--u) * 16);
+  border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--quiet); font-size: calc(var(--u) * 14); }
+.contact a { display: inline-block; padding: 10px 0; }
+.contact .wide { display: none; }
+
+/* ---------- Tablet, laptop and larger (Paper "Large screen", artboard 1440 x 900) ---------- */
+@media (min-width: 700px) {
+  :root { --u: clamp(0.72px, min(100vw / 1440, 100vh / 900), 1.7px); }
+  body { background: var(--night); }
+  .stage-wrap { position: relative; height: 100vh; min-height: calc(var(--u) * 820); overflow: hidden; }
+  .stage { height: 100%; }
+  .stage::before { left: 50%; top: calc(100% - var(--u) * 480); width: calc(var(--u) * 1000); height: calc(var(--u) * 520);
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 70%, rgba(110, 150, 104, 0.38) 0%, rgba(40, 70, 46, 0.22) 40%, rgba(10, 13, 11, 0) 70%); }
+  .stage::after { left: 50%; top: calc(100% - var(--u) * 210); width: calc(var(--u) * 2800); height: calc(var(--u) * 2800);
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 50% 0%, #142018 0%, var(--night) 22%);
+    box-shadow: 0 calc(var(--u) * -1.5) 0 0 rgba(214, 230, 200, 0.95), 0 calc(var(--u) * -6) calc(var(--u) * 18) 0 rgba(177, 198, 162, 0.55),
+      0 calc(var(--u) * -40) calc(var(--u) * 140) calc(var(--u) * 10) rgba(96, 138, 92, 0.38); }
+  .nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+    padding: calc(var(--u) * 32) calc(var(--u) * 56); }
+  .brand { display: inline-flex; align-items: center; gap: calc(var(--u) * 12); color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: calc(var(--u) * 18); letter-spacing: -0.01em; }
+  .brand img { width: calc(var(--u) * 32); height: calc(var(--u) * 32); border-radius: calc(var(--u) * 9); }
+  .launch { font-weight: 500; font-size: max(13px, calc(var(--u) * 15)); }
+  .tile, .badge, .follow, .legal { display: none; }
+  .hero { padding: 0 calc(var(--u) * 56) calc(var(--u) * 250); }
+  h1 { margin: 0; font-size: calc(var(--u) * 76); line-height: calc(var(--u) * 76); }
+  .lead { margin-top: calc(var(--u) * 26); max-width: calc(var(--u) * 520); font-size: max(13px, calc(var(--u) * 16)); line-height: 1.62; }
+  form { max-width: calc(var(--u) * 460); margin-top: calc(var(--u) * 34); }
+  .field { flex-direction: row; align-items: center; gap: 0; height: calc(var(--u) * 60);
+    padding: calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 24); border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(16, 22, 17, 0.72); }
+  .field:focus-within { border-color: var(--light); }
+  input[type="email"] { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: none;
+    font-size: max(13px, calc(var(--u) * 15)); }
+  button { flex: none; width: auto; height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 24); border-radius: 999px;
+    font-size: max(12px, calc(var(--u) * 14)); }
   button svg { display: none; }
-}
-@media (min-width: 1200px) {
-  .hero { padding-bottom: 118px; }
-  .ground { padding-top: 86px; }
-  .points { grid-template-columns: repeat(3, 276px); gap: 48px; max-width: 924px; }
-  .points h2 { font-size: 16px; }
-  .points p { font-size: 15px; line-height: 22px; }
+  .note { display: block; margin: calc(var(--u) * 14) 0 0; color: var(--quiet); font-size: max(11px, calc(var(--u) * 13.5)); line-height: 1.5; }
+  .joined .note { display: none; }
+  .msg { font-size: max(13px, calc(var(--u) * 15)); }
+  .done { margin-top: calc(var(--u) * 34); font-size: max(14px, calc(var(--u) * 17)); }
+  .more { position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - var(--u) * 140); padding: 0; background: none; }
+  .points { grid-template-columns: repeat(3, calc(var(--u) * 276)); gap: calc(var(--u) * 48); justify-content: center; max-width: none; }
+  .points h2 { margin-bottom: calc(var(--u) * 5); font-size: max(12px, calc(var(--u) * 15)); line-height: 1.33; }
+  .points p { font-size: max(11px, calc(var(--u) * 13.5)); line-height: 1.48; }
+  .contact { position: absolute; left: 0; right: 0; top: calc(var(--u) * 100); max-width: none; margin: 0; padding: 0; border: 0;
+    display: flex; justify-content: center; gap: calc(var(--u) * 22); font-size: max(11px, calc(var(--u) * 12)); line-height: 1.4; }
+  .contact a { padding: 2px 0; }
+  .contact .wide { display: inline-block; }
 }
 @media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="nav">
-    <a class="brand" href="waitlist.html"><img src="img/icon-180.png" alt="" width="32" height="32">MyQuarter</a>
-    <span class="platform">For iPhone and Mac</span>
-  </header>
+<div class="stage-wrap">
+  <div class="stage">
+    <header class="nav">
+      <a class="brand" href="waitlist.html"><img src="img/icon-180.png" alt="" width="32" height="32">MyQuarter</a>
+      <span class="launch">Launching 1 January 2027</span>
+    </header>
 
-  <main>
-    <section class="hero" id="hero">
-      <p class="eyebrow">Launching 1 January 2027</p>
+    <main class="hero" id="hero">
+      <img class="tile" src="img/icon-180.png" alt="MyQuarter" width="56" height="56">
+      <p class="badge">Launching 1 January 2027</p>
       <h1>Hit the goals you set.<br><em>12 weeks at a time.</em></h1>
       <p class="lead">Enter your goals once. MyQuarter turns them into a weekly plan and a list for today, then keeps you on track.</p>
 
       <form id="join" novalidate>
-        <label class="sr" for="email">Your email</label>
+        <label class="sr" for="email">Your email address</label>
         <div class="field">
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off"
-            autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="you@example.com" required>
-          <button type="submit" id="submit"><span class="label" id="submit-label">Join the waitlist</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Your email address" required>
+          <button type="submit" id="submit"><span id="submit-label">Join the waitlist</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="hp" aria-hidden="true">
           <label for="company">Company</label>
@@ -143,35 +180,41 @@ footer a { display: inline-block; padding: 10px 0; }
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
         <p class="note">Thanks in advance for joining the waitlist!<br>We will email you once MyQuarter launches.</p>
       </form>
+      <p class="follow"><span>We will email you once MyQuarter launches</span><i></i><a href="https://www.instagram.com/myquarterapp/" aria-label="MyQuarter on Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></p>
 
       <div class="done" id="done" tabindex="-1">
         <h2>You&rsquo;re on the list.</h2>
         <p>We&rsquo;ll email you on 1 January, the day MyQuarter launches.</p>
       </div>
-    </section>
+    </main>
 
-    <section class="ground">
-      <ul class="points">
-        <li>
-          <h2>Results in 12 weeks</h2>
-          <p>A 12-month goal often feels far away until late in the year, while a 12-week window leaves little room for "I'll start next month"</p>
-        </li>
-        <li>
-          <h2>An accountability partner</h2>
-          <p>Keeps you in check with what you did, what you missed, and gets you back on track.</p>
-        </li>
-        <li>
-          <h2>A system that's ready</h2>
-          <p>Enter your goals. Your week and your day to day are built from them.</p>
-        </li>
-      </ul>
-      <footer>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="terms.html">Terms of service</a>
-        <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a>
-      </footer>
-    </section>
-  </main>
+    <nav class="legal" aria-label="Legal">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+    </nav>
+  </div>
+
+  <section class="more">
+    <ul class="points">
+      <li>
+        <h2>Results in 12 weeks</h2>
+        <p>A 12-month goal often feels far away until late in the year, while a 12-week window leaves little room for "I'll start next month"</p>
+      </li>
+      <li>
+        <h2>An accountability partner</h2>
+        <p>Keeps you in check with what you did, what you missed, and gets you back on track.</p>
+      </li>
+      <li>
+        <h2>A system that's ready</h2>
+        <p>Enter your goals. Your week and your day to day are built from them.</p>
+      </li>
+    </ul>
+    <footer class="contact">
+      <a class="wide" href="privacy.html">Privacy policy</a>
+      <a class="wide" href="terms.html">Terms of service</a>
+      <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a>
+    </footer>
+  </section>
 </div>
 
 <script>
@@ -195,6 +238,17 @@ footer a { display: inline-block; padding: 10px 0; }
       var s = new URLSearchParams(location.search).get("src") || "";
       return s.replace(/[^a-z0-9_-]/gi, "").slice(0, 40) || null;
     } catch (e) { return null; }
+  }
+
+  // The one thank-you email. Best effort: the sign-up already succeeded, so a failure here is silent.
+  function welcome(address) {
+    try {
+      fetch(URL_BASE + "/functions/v1/waitlist-welcome", {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+        body: JSON.stringify({ email: address })
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   form.addEventListener("submit", function (event) {
@@ -223,7 +277,7 @@ footer a { display: inline-block; padding: 10px 0; }
       body: JSON.stringify({ p_email: value, p_source: source() }),
       signal: controller.signal
     }).then(function (response) {
-      if (response.ok) { finish(); return; }
+      if (response.ok) { finish(); welcome(value); return; }
       if (response.status === 400) {
         say("That email address didn't look right. Check it and try again.");
         email.focus();
