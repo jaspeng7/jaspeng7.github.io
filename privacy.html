@@ -78,7 +78,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <main>
 <a class="brand" href="./">MyQuarter</a>
 <h1>Privacy policy</h1>
-<p class="effective">Effective 12 October 2026. Last updated 3 December 2026.</p>
+<p class="effective">Effective 12 October 2026. Last updated 5 December 2026.</p>
 <nav class="contents" aria-label="Contents"><p>Contents</p><ul>
   <li><a href="#about-this-policy">About this policy</a></li>
   <li><a href="#the-short-version">The short version</a></li>
@@ -110,7 +110,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
   <li>What you write in MyQuarter is yours. We use it to run the app for you, and for nothing else.</li>
   <li>We do not sell your information, show you ads, or track you across other companies' apps and websites.</li>
   <li>To see where the app is confusing or broken, we record how you use it: which screens you open, and reports of errors. On iPhone, we also record where you tap, recordings of the screen with every word hidden, and reports of crashes and freezes. Never what you type, unless you choose to send us feedback.</li>
-  <li>Some features send parts of what you have written to an AI provider (currently Google's Gemini) to write a suggestion or a summary. None of them runs until you allow it, and you can turn them all off in Settings. Once allowed, three of them run on their own. All of them are listed below.</li>
+  <li>Some features send parts of what you have written to an AI provider (currently Anthropic's Claude) to write a suggestion or a summary. None of them runs until you allow it, and you can turn them all off in Settings. Once allowed, three of them run on their own. All of them are listed below.</li>
   <li>Your account and what you write are stored in Sydney, Australia. Some of the services we use are in other countries, mostly the United States.</li>
   <li>You can delete your account, and everything you have written, at any time in Settings.</li>
 </ul>
@@ -123,7 +123,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
   <li>Your settings: theme, reminder and notification choices and times, time zone, and whether AI coaching is on.</li>
   <li>Information the app makes from yours: execution scores calculated from your ticks, and AI-written area summaries and weekly strengths and concerns, which are saved with your writing so they do not have to be written twice.</li>
   <li>Feedback you send: if you use Send feedback in the app, the note you write and the type you pick. See &quot;Analytics&quot;.</li>
-  <li>The launch waitlist: if you join the waitlist on our website, we keep the email address you enter, when you joined and, if the link you followed named one, where you came from (for example &quot;linkedin&quot;). We use it only to email you about the launch of MyQuarter. To be taken off the list, email <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a>.</li>
+  <li>The launch waitlist: if you join the waitlist on our website, we keep the email address you enter, when you joined and, if the link you followed named one, where you came from (for example &quot;linkedin&quot;). We use it only to email you about the launch of MyQuarter. Every waitlist email has an Unsubscribe link: open it and untick the box, and we stop emailing you. To have your address deleted, email <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a>.</li>
 </ul>
 <p>Information collected automatically:</p>
 <ul>
@@ -152,7 +152,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 
 <h2 id="ai-features">AI features</h2>
 <p>Some features use an AI model to write a suggestion or a summary. The request goes from our server to the AI provider, and only the text that feature needs is sent. We do not add your name or email address to these requests, but your own writing is sent as you wrote it, including any names or details in it.</p>
-<p>Our AI provider is currently Google (the Gemini API). Google may process these requests outside Australia, including in the United States, under its Gemini API terms. We use Gemini's paid service, so Google does not use what we send it, or what it sends back, to improve its products; it keeps them for a limited time to detect abuse. Anthropic (the Claude API) is set up as a backup and is only used if we switch to it. We do not train any AI model on your information.</p>
+<p>Our AI provider is currently Anthropic (the Claude API). Anthropic handles these requests on our behalf in the United States, under its commercial terms. Those terms do not let Anthropic train its models on what we send it, or on what it sends back. Anthropic deletes them within 30 days, unless its automated safety checks flag a request as misuse, when it may keep it for up to two years, or the law requires it to keep them. Older versions of the app still use Google (the Gemini API), under its paid service, until they are updated. We do not train any AI model on your information.</p>
 <p>What each feature sends:</p>
 <ul>
   <li>Area summaries (automatic): when you move away from one area of your vision, that area's text is sent to write the one-line summary shown on its card. This happens without you tapping anything.</li>
@@ -194,8 +194,8 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <p>We do not sell or rent your personal information. We share it only with the service providers that run parts of the app, and only what each one needs:</p>
 <ul>
   <li>Supabase: database, sign-in, account emails and server functions. Your account and everything you write are stored in Supabase's Sydney, Australia region. Server functions, including the ones that pass requests to our AI provider, may run outside Australia.</li>
-  <li>Google (Gemini API): the AI features.</li>
-  <li>Anthropic (Claude API): backup AI provider, only used if we switch to it.</li>
+  <li>Anthropic (Claude API): the AI features, in the United States.</li>
+  <li>Google (Gemini API): the AI features in older versions of the app, until they are updated.</li>
   <li>PostHog: product analytics, linked to your name and email address, screen recordings, and crash and error reports, on its United States cloud.</li>
   <li>Google or Apple: sign-in, only if you choose to sign in with them.</li>
   <li>Apple: TestFlight crash reports and feedback, if you test the beta on iPhone or Mac, and App Store crash reports if you choose to share them.</li>
@@ -203,7 +203,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <p>We may also disclose information if the law requires it, or if it is needed to protect someone's safety. If MyQuarter is ever transferred to someone else, we will tell you before your information moves, and this policy will continue to apply to it.</p>
 
 <h2 id="storing-information-overseas">Storing information overseas</h2>
-<p>Your account and your writing are stored in Australia. Some of the providers above handle information in other countries, mostly the United States. We use established providers whose terms include data protection commitments.</p>
+<p>Your account and your writing are stored in Australia. Some of the providers above handle information in other countries: our AI provider (Anthropic) and our analytics provider (PostHog) in the United States, and our server functions may run outside Australia. We use established providers whose terms include data protection commitments.</p>
 
 <h2 id="how-long-we-keep-it">How long we keep it</h2>
 <ul>
