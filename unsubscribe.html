@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyQuarter: your waitlist email</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070908">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Paper page "Waitlist page · options (3 Dec)", artboards "Unsubscribe page · phone · box ticked / box unticked"
+   (Jason's wording, 5 Dec 2026). Copy it exactly. The email's Unsubscribe link opens this page with ?t=<token>. */
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/instrument-serif-400.woff2") format("woff2"); }
+@font-face { font-family: "Satoshi"; font-weight: 400; font-display: swap; src: url("fonts/satoshi-400.woff2") format("woff2"); }
+@font-face { font-family: "Satoshi"; font-weight: 500; font-display: swap; src: url("fonts/satoshi-500.woff2") format("woff2"); }
+:root {
+  color-scheme: dark;
+  --ink: #f2f3ef;
+  --mist: #a3ad9f;
+  --quiet: #8b9687;
+  --light: #b1c6a2;
+  --error: #e3a79c;
+  /* One unit of the Paper artboard (390 x 844). Every size is a multiple of it, so the page keeps the drawn
+     proportions on any screen; on a laptop it is the same column, centred, a little larger. */
+  --u: clamp(0.82px, min(100vw / 390, 100svh / 844), 1.3px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #070908; color: var(--mist);
+  font: 400 calc(var(--u) * 16)/calc(var(--u) * 24) "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--light); outline-offset: 3px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.stage { position: relative; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; }
+.stage::before, .stage::after { content: ""; position: absolute; width: calc(var(--u) * 420); height: calc(var(--u) * 420);
+  border-radius: 50%; pointer-events: none; }
+.stage::before { left: calc(50% - var(--u) * 45); top: calc(var(--u) * -180);
+  background: radial-gradient(circle, rgba(127, 165, 120, 0.22) 0%, rgba(40, 70, 46, 0.12) 45%, rgba(7, 9, 8, 0) 70%); }
+.stage::after { left: calc(50% - var(--u) * 395); top: calc(100% - var(--u) * 204);
+  background: radial-gradient(circle, rgba(127, 165, 120, 0.16) 0%, rgba(40, 70, 46, 0.08) 45%, rgba(7, 9, 8, 0) 70%); }
+main { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: calc(var(--u) * 80) max(calc(var(--u) * 24), env(safe-area-inset-left), env(safe-area-inset-right)) calc(var(--u) * 60); }
+.col { width: 100%; max-width: calc(var(--u) * 342); display: flex; flex-direction: column; align-items: center; }
+.tile { width: calc(var(--u) * 56); height: calc(var(--u) * 56); border-radius: calc(var(--u) * 15); display: block; }
+h1 { margin: calc(var(--u) * 18) 0 0; color: var(--ink);
+  font: 400 calc(var(--u) * 40)/calc(var(--u) * 44) "Instrument Serif", Georgia, serif; letter-spacing: -0.02em; }
+.lead { margin: calc(var(--u) * 18) 0 0; }
+.row { display: flex; align-items: center; gap: calc(var(--u) * 14); width: 100%; margin-top: calc(var(--u) * 32);
+  padding: calc(var(--u) * 16) calc(var(--u) * 18); border-radius: calc(var(--u) * 14);
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.08);
+  color: var(--ink); font-weight: 500; line-height: calc(var(--u) * 22); text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box { flex: none; display: grid; place-items: center; width: calc(var(--u) * 26); height: calc(var(--u) * 26);
+  border-radius: calc(var(--u) * 7); border: calc(var(--u) * 1.5) solid var(--mist); }
+.box svg { display: none; width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
+.row input:checked + .box { border: 0; background: var(--ink); }
+.row input:checked + .box svg { display: block; }
+.row input:focus-visible + .box { outline: 2px solid var(--light); outline-offset: 3px; }
+.row[aria-busy="true"] { opacity: 0.55; cursor: progress; }
+.status { margin: calc(var(--u) * 14) 0 0; min-height: calc(var(--u) * 40);
+  font-size: calc(var(--u) * 14); line-height: calc(var(--u) * 20); white-space: pre-line; }
+.status.off { color: var(--ink); }
+.status.error { color: var(--error); }
+.legal { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(calc(var(--u) * 38), env(safe-area-inset-bottom));
+  display: flex; justify-content: center; gap: calc(var(--u) * 18); color: var(--quiet);
+  font-size: calc(var(--u) * 13); line-height: calc(var(--u) * 18); }
+.legal a { padding: 10px 0; margin: -10px 0; }
+.broken .lead, .broken .row { display: none; }
+.broken .status { margin-top: calc(var(--u) * 18); font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 24); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <main>
+    <div class="col">
+      <img class="tile" src="img/icon-180.png" alt="MyQuarter" width="56" height="56">
+      <h1>Your waitlist email</h1>
+      <p class="lead">Untick the box to stop hearing from us.</p>
+      <label class="row" id="row" aria-busy="true">
+        <input type="checkbox" id="box" checked disabled>
+        <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#0A0D0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Email me when MyQuarter launches</span>
+      </label>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  <nav class="legal" aria-label="Legal">
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of service</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var URL_BASE = "https://qdqksbpgstziwsiiheql.supabase.co";
+  var KEY = "sb_publishable_Hu8KEiiMvO2QmiWKVJvNxA_d1CWnUf-";
+  var ON = "Thank you for signing up to the waitlist!";
+  var OFF = "You're off the list. We won't email you.\nChanged your mind? Tick the box again.";
+  var BROKEN = "This link didn't work. Open the Unsubscribe link in your MyQuarter email again, or write to myquarterapp@gmail.com and we'll take you off the list.";
+  var NOT_SAVED = "That didn't save, so nothing has changed. Check your connection and tap the box again.";
+  var NOT_LOADED = "We couldn't reach our server. Check your connection and open the link again.";
+
+  var stage = document.getElementById("stage");
+  var row = document.getElementById("row");
+  var box = document.getElementById("box");
+  var status = document.getElementById("status");
+  var token = null;
+  var saved = true;      // what the server last confirmed
+  var inFlight = false;
+
+  function show(text, kind) { status.textContent = text; status.className = "status" + (kind ? " " + kind : ""); }
+  function paint() { box.checked = saved; show(saved ? ON : OFF, saved ? "" : "off"); }
+  function broken(text) { stage.classList.add("broken"); show(text, ""); }
+
+  function rpc(name, body) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 15000);
+    return fetch(URL_BASE + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+      body: JSON.stringify(body),
+      signal: controller.signal
+    }).then(function (response) {
+      clearTimeout(timer);
+      if (!response.ok) throw new Error("status " + response.status);
+      return response.json();
+    }, function (error) { clearTimeout(timer); throw error; });
+  }
+
+  // Send the box's latest state; if it changed again while a save was in flight, send once more.
+  function save() {
+    if (inFlight) return;
+    var want = box.checked;
+    if (want === saved) { paint(); return; }
+    inFlight = true;
+    rpc("waitlist_set_subscribed", { p_token: token, p_subscribed: want }).then(function (ok) {
+      inFlight = false;
+      if (ok !== true) { box.checked = saved; show(NOT_SAVED, "error"); return; }
+      saved = want;
+      if (box.checked !== saved) { save(); return; }
+      paint();
+    }).catch(function () {
+      inFlight = false;
+      box.checked = saved;
+      show(NOT_SAVED, "error");
+    });
+  }
+
+  box.addEventListener("change", function () {
+    // Answer the tap at once; the save follows.
+    show(box.checked ? ON : OFF, box.checked ? "" : "off");
+    save();
+  });
+
+  try { token = new URLSearchParams(location.search).get("t"); } catch (e) { token = null; }
+  if (!token || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) { broken(BROKEN); return; }
+
+  rpc("waitlist_is_subscribed", { p_token: token }).then(function (subscribed) {
+    if (subscribed !== true && subscribed !== false) { broken(BROKEN); return; }
+    saved = subscribed;
+    box.disabled = false;
+    row.removeAttribute("aria-busy");
+    paint();
+  }).catch(function () { broken(NOT_LOADED); });
+})();
+</script>
+</body>
+</html>
