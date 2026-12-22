@@ -78,7 +78,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <main>
 <a class="brand" href="./">MyQuarter</a>
 <h1>Privacy policy</h1>
-<p class="effective">Effective 12 October 2026. Last updated 5 December 2026.</p>
+<p class="effective">Effective 12 October 2026. Last updated 23 December 2026.</p>
 <nav class="contents" aria-label="Contents"><p>Contents</p><ul>
   <li><a href="#about-this-policy">About this policy</a></li>
   <li><a href="#the-short-version">The short version</a></li>
@@ -86,7 +86,9 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
   <li><a href="#sensitive-information">Sensitive information</a></li>
   <li><a href="#how-we-use-your-information">How we use your information</a></li>
   <li><a href="#ai-features">AI features</a></li>
+  <li><a href="#helping-improve-the-ai-only-if-you-turn-it-on">Helping improve the AI (only if you turn it on)</a></li>
   <li><a href="#analytics">Analytics</a></li>
+  <li><a href="#purchases">Purchases</a></li>
   <li><a href="#emails-and-notifications">Emails and notifications</a></li>
   <li><a href="#storage-on-your-device">Storage on your device</a></li>
   <li><a href="#who-we-share-it-with">Who we share it with</a></li>
@@ -103,13 +105,13 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <h2 id="about-this-policy">About this policy</h2>
 <p>MyQuarter is a personal goal and planning app for iPhone and Mac. It is made by Jason Peng, an independent developer based in Australia (&quot;we&quot;, &quot;us&quot;). This policy covers the iPhone app, its widgets and the Mac app. It explains what the app collects, why, where it goes, how long it is kept, and how you can see, change or delete it.</p>
 <p>You use one account on every device. What you write is stored on our servers, not only on the device you wrote it on, so the same vision, goals, plans and writing appear on each iPhone or Mac you sign in on. Where the iPhone and Mac apps collect or keep different things, this policy says so.</p>
-<p>MyQuarter is in a free, invite-only beta. As the app changes, this policy will change with it.</p>
+<p>As the app changes, this policy will change with it.</p>
 
 <h2 id="the-short-version">The short version</h2>
 <ul>
   <li>What you write in MyQuarter is yours. We use it to run the app for you, and for nothing else.</li>
   <li>We do not sell your information, show you ads, or track you across other companies' apps and websites.</li>
-  <li>To see where the app is confusing or broken, we record how you use it: which screens you open, and reports of errors. On iPhone, we also record where you tap, recordings of the screen with every word hidden, and reports of crashes and freezes. Never what you type, unless you choose to send us feedback.</li>
+  <li>To see where the app is confusing or broken, we record how you use it: which screens you open, and reports of errors. On iPhone, we also record where you tap, and reports of crashes and freezes. Never what you type, unless you choose to send us feedback.</li>
   <li>Some features send parts of what you have written to an AI provider (currently Anthropic's Claude) to write a suggestion or a summary. None of them runs until you allow it, and you can turn them all off in Settings. Once allowed, three of them run on their own. All of them are listed below.</li>
   <li>Your account and what you write are stored in Sydney, Australia. Some of the services we use are in other countries, mostly the United States.</li>
   <li>You can delete your account, and everything you have written, at any time in Settings.</li>
@@ -128,7 +130,6 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <p>Information collected automatically:</p>
 <ul>
   <li>Usage analytics: when you open and close the app, which screens you open, and when you complete key steps, such as finishing onboarding, creating a goal, ticking off an action or a habit, or asking for an AI suggestion. On iPhone, also which buttons you tap, which widgets you have added, and when you use them. See &quot;Analytics&quot;.</li>
-  <li>Screen recordings, on iPhone only: how the app's screens look while you use them and where you tap, with every word on the screen hidden. See &quot;Analytics&quot;.</li>
   <li>Crash and error reports: technical details of a crash or a freeze (on iPhone) or of a request that failed (on iPhone and Mac). See &quot;Analytics&quot;.</li>
   <li>Technical information: your IP address, device model, operating system and its version (iOS or macOS), app version, and the times you use the app. Our database and analytics providers receive this as part of running their services.</li>
 </ul>
@@ -145,7 +146,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
   <li>To run the app: store your writing, calculate your scores, show your plans and reflections back to you, and keep your account secure.</li>
   <li>To produce the AI features described below.</li>
   <li>To understand how the app is used and improve it, using analytics.</li>
-  <li>To contact you about your account, the beta, or changes to this policy or our terms.</li>
+  <li>To contact you about your account, or changes to this policy or our terms.</li>
   <li>To meet our legal obligations and enforce our Terms of service.</li>
 </ul>
 <p>The app makes no automated decisions that have legal or similarly significant effects on you. The AI features only write suggestions and summaries for you to read.</p>
@@ -167,25 +168,31 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <p>AI providers may keep requests and responses for a limited time, for example to detect abuse, under their own terms.</p>
 <p>To keep the AI features working and their cost in check, our server records a few facts about each AI request in PostHog (see &quot;Analytics&quot;): which feature it was, which AI model answered, how long it took, how many words it used (counted in tokens), what it cost, and whether it worked. It never records what you wrote or what the AI wrote back.</p>
 
+<h2 id="helping-improve-the-ai-only-if-you-turn-it-on">Helping improve the AI (only if you turn it on)</h2>
+<p>If you turn on &quot;Help improve the AI&quot; in Settings, we may use what you write in the app to test and tune the AI's suggestions. Before we use it, we remove names. It is kept out of the app's code, deleted at the end of each round of tuning, and never quoted in anything we write or share. No AI model is trained on it, and Anthropic does not train its models on what the app sends. It is off unless you turn it on. If you turn it off, we stop using your writing, and anything already in a round is deleted when that round ends.</p>
+
 <h2 id="analytics">Analytics</h2>
 <p>We use PostHog, on its United States cloud, to understand how the app is used and where it goes wrong, for example how many people finish onboarding or tick off an action. The app sends PostHog the name of each screen you open and named events such as &quot;goal created&quot; or &quot;lead action ticked&quot;, sometimes with a number or a label: the week number, a score, or which life area or AI feature was used.</p>
 <p>When you are signed in, these are linked to a random account ID. PostHog also receives your name and email address, linked to your account, so we can tell which person feedback and usage come from. We never use them for marketing, and never sell them. Before you create an account, PostHog does not have your name or email address. We never send PostHog anything you write, except a feedback note you choose to send (below).</p>
-<p>Screen recordings (session replay), on iPhone only: PostHog records how the app's screens look while you use them, and where you tap, so we can see where the app is confusing. Every word on the screen is hidden on your phone before the recording is sent: what you type, and the words already on the screen, such as your goals, your vision and your journal, show up as blank bars. The layout, the colours, the pictures and your taps are recorded. The keyboard is not. The Mac app does not record the screen.</p>
 <p>Taps, on iPhone only: PostHog notes which buttons you tap, by the name we gave each button in the app's code, never by what the button shows. It also notes when the same spot is tapped several times in a row, which tells us something looked tappable and did not respond.</p>
 <p>Crash and error reports: if the app crashes on your iPhone, it sends PostHog a crash report the next time you open it. If the app freezes on your iPhone for more than a couple of seconds, or iOS closes it because it stopped responding, Apple's diagnostics tell the app where it was stuck, and the app sends that to PostHog the next time you open it. The Mac app does not send crash or freeze reports of its own (see &quot;Emails and notifications&quot; for the ones Apple may share with us). On iPhone and Mac, if a request to our server fails in a way you can see, the app sends a short error report. These reports contain technical details only: what failed, where in the app's code, and the error code. Never what you wrote.</p>
 <p>Widgets, on iPhone only (the Mac app has none): which MyQuarter widgets you have added to your home and lock screens, and when you tap one. A tick you make on a widget is noted on your phone and sent the next time you open the app.</p>
 <p>Send feedback: if you send a note from the app, PostHog receives its text, the type you picked (if any), the app version and the name of the screen you were on, linked to your account. We read these notes to improve MyQuarter. To have one deleted, email us. If you are offline, the note waits on your device and is sent when you are back online.</p>
 <p>PostHog also receives your IP address, as any internet service does, and basic details about your device, such as its model, operating system and its version (iOS or macOS), language and app version. It may use the IP address to estimate a rough location. The app sends all of this through a small relay on our own server (Supabase), which passes it straight to PostHog and does not store it, apart from the short-term server logs described under &quot;How long we keep it&quot;.</p>
 <p>PostHog keeps a random identifier on each device so it can tell visits apart. It is replaced when you sign out or delete your account. We do not use analytics for advertising.</p>
+<p>You can turn analytics off. In Settings, under Privacy, switch off &quot;Share usage and crash reports&quot;. That device then stops sending PostHog usage analytics, taps, and crash and error reports, and our server stops sending PostHog its records of your AI requests. A feedback note you choose to send still goes.</p>
+
+<h2 id="purchases">Purchases</h2>
+<p>If you subscribe, Apple takes the payment. We never see your card details. RevenueCat, our subscription provider, receives your MyQuarter user ID, the plan you bought and its dates and status, so that the app knows you have access. We keep your subscription status with your account.</p>
 
 <h2 id="emails-and-notifications">Emails and notifications</h2>
 <p>Account emails, such as password resets, are sent by our sign-in provider, Supabase.</p>
-<p>Reminder emails: the app does not send reminder emails. If that changes, we will update this policy first.</p>
+<p>Reminder emails: if you start a free trial, we send one email about 3 days before it ends, so you are not charged by surprise. It is sent through Gmail (Google).</p>
 <p>Notifications: if you allow them, the app's reminders (the weekly review, closing your day, a habit at risk) are scheduled by the app on your iPhone or Mac, from the notification choices in Settings, and shown by iOS or macOS. Each device asks for permission separately and shows no reminders until you allow it. Nothing is sent to a server to deliver them, and no push service is used. A habit reminder shows the habit's name, so it can appear on your lock screen or in Notification Centre. Signing out or deleting your account removes them from that device.</p>
 <p>If you test MyQuarter through TestFlight, on iPhone or Mac, Apple shares with us the crash reports and the feedback you choose to send through TestFlight, under Apple's own terms. If you install MyQuarter from the App Store and have chosen in your device's settings to share analytics with app developers, Apple may also share crash reports with us.</p>
 
 <h2 id="storage-on-your-device">Storage on your device</h2>
-<p>The app keeps some information on each iPhone or Mac you use it on, so it works smoothly: your sign-in, kept in the Keychain; your theme; which introductory screens you have seen; what you are writing before it saves (your name and vision before you sign up, today's reflection, a vision edit, a feedback note you have not sent); and the last coaching notes and goal ideas the app showed you, together with the vision text they were written for. PostHog also keeps a random identifier, as described above, and holds analytics (and, on iPhone, screen recordings and crash reports) on the device until they are sent. On iPhone, the app shares a space with its widgets, where they keep your sign-in, a copy of the day the widgets show (your actions, habits and vision), and widget taps waiting to be counted.</p>
+<p>The app keeps some information on each iPhone or Mac you use it on, so it works smoothly: your sign-in, kept in the Keychain; your theme; which introductory screens you have seen; what you are writing before it saves (your name and vision before you sign up, today's reflection, a vision edit, a feedback note you have not sent); and the last coaching notes and goal ideas the app showed you, together with the vision text they were written for. PostHog also keeps a random identifier, as described above, and holds analytics (and, on iPhone, crash reports) on the device until they are sent. On iPhone, the app shares a space with its widgets, where they keep your sign-in, a copy of the day the widgets show (your actions, habits and vision), and widget taps waiting to be counted.</p>
 <p>Signing out removes your sign-in, any unsaved reflection, vision edit or feedback note, and on iPhone the widgets' copy of your day, from that device. Deleting your account removes everything the app keeps on the device you delete it from.</p>
 <p>Removing the app: when you delete MyQuarter from an iPhone, iOS removes what the app keeps there, apart from your sign-in, which iOS keeps in the Keychain. If you install MyQuarter again, the app deletes that old sign-in when it first opens. On a Mac, moving MyQuarter to the Bin does not remove what it keeps on the Mac, your sign-in included. Sign out first to remove your sign-in and unsaved writing, or delete your account to remove everything the app keeps on that Mac.</p>
 <p>Add to calendar: the first time, you choose a calendar on your device or the Google Calendar app, and the app remembers that on the device. With the Google Calendar app, the app opens Google Calendar's own new-event page, in its app or your web browser, filled in with the action, that day's note if you wrote one, its goal title, the time and how many times you have done it this week, so Google receives those details. With a calendar on your device (which can be a Google calendar you have added to it), the app asks, when you first add an event, for permission to see and add events. If you allow it, the app adds the event to the calendar you pick and keeps the event's identifier on that device only, so Today can show the event's current time, move the event when you change its time in the app, and notice when you delete it. The app looks up only the events it added; it does not read, copy or send your other events. If you allow only adding events, the app adds them without reading them back, and on iPhone Apple's own event screen can add one without any permission. The calendar's own service (for example iCloud or Google) receives the event if it syncs. We save the date and time of each event so the app can show it back to you, and update or remove that record when the event is moved or deleted.</p>
@@ -196,9 +203,11 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
   <li>Supabase: database, sign-in, account emails and server functions. Your account and everything you write are stored in Supabase's Sydney, Australia region. Server functions, including the ones that pass requests to our AI provider, may run outside Australia.</li>
   <li>Anthropic (Claude API): the AI features, in the United States.</li>
   <li>Google (Gemini API): the AI features in older versions of the app, until they are updated.</li>
-  <li>PostHog: product analytics, linked to your name and email address, screen recordings, and crash and error reports, on its United States cloud.</li>
+  <li>PostHog: product analytics, linked to your name and email address, and crash and error reports, on its United States cloud.</li>
+  <li>RevenueCat: subscription status and purchase history.</li>
+  <li>Google (Gmail): sends the trial reminder email.</li>
   <li>Google or Apple: sign-in, only if you choose to sign in with them.</li>
-  <li>Apple: TestFlight crash reports and feedback, if you test the beta on iPhone or Mac, and App Store crash reports if you choose to share them.</li>
+  <li>Apple: TestFlight crash reports and feedback, if you test MyQuarter through TestFlight, and App Store crash reports if you choose to share them.</li>
 </ul>
 <p>We may also disclose information if the law requires it, or if it is needed to protect someone's safety. If MyQuarter is ever transferred to someone else, we will tell you before your information moves, and this policy will continue to apply to it.</p>
 
@@ -217,7 +226,8 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <h2 id="deleting-your-account">Deleting your account</h2>
 <p>You can delete your account in Settings, on iPhone or Mac. You type DELETE to confirm, and the deletion happens straight away. There is no grace period and it cannot be undone.</p>
 <p>It permanently deletes your profile and everything you have written or recorded in the app: your vision, goals, actions, ticks, habits, weekly plans, daily and weekly reflections, priority cards, calendar entries, settings and notification choices.</p>
-<p>It also deletes your sign-in record (your email address, name, password and any linked Google or Apple sign-in), removes your email address from the beta invite list, and clears what the app keeps on the device you delete it from. Your account is gone for every device at once, but each other iPhone or Mac you used keeps what the app stored on it until you sign out there, so sign out on your other devices first. Copies held by our providers, as described above, are not removed by the button. To have your analytics deleted as well, including the name and email address PostHog holds, email <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a>.</p>
+<p>It also deletes your sign-in record (your email address, name, password and any linked Google or Apple sign-in) and clears what the app keeps on the device you delete it from. Your account is gone for every device at once, but each other iPhone or Mac you used keeps what the app stored on it until you sign out there, so sign out on your other devices first. Copies held by our providers, as described above, are not removed by the button.</p>
+<p>Deleting your account does not cancel an Apple subscription, and it does not remove analytics or RevenueCat's purchase records. Email <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a> and we will ask for those to be deleted too.</p>
 <p>You can also restart a season in Settings, which removes its ticks and weekly plans and, if you choose, its goals and actions and your vision. What you wrote in your daily and weekly reflections is kept, as notes in your journal, and your habits and account are not touched. It cannot be undone.</p>
 
 <h2 id="your-rights">Your rights</h2>
@@ -230,7 +240,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <p>No system is perfectly secure. If a data breach is likely to cause you serious harm, we will tell you, and the regulator where the law requires it.</p>
 
 <h2 id="children">Children</h2>
-<p>You must be 18 or older to use MyQuarter. It is not directed at children or teenagers, and we do not knowingly collect information from children. If you believe a child has created an account, email <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a> and we will delete it.</p>
+<p>You must be 13 or older to use MyQuarter. We do not knowingly collect information from children under 13. If you believe a child under 13 has created an account, email <a href="mailto:myquarterapp@gmail.com">myquarterapp@gmail.com</a> and we will delete it. If you are under 18, AI coaching is optional: you can say no when it is offered, or turn it off any time in Settings.</p>
 
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
 <p>We will update this policy as the app changes. If a change is significant, we will tell you in the app or by email before it takes effect. The date at the top shows when it last changed.</p>
