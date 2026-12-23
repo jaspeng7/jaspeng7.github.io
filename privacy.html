@@ -186,7 +186,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
 <p>If you subscribe, Apple takes the payment. We never see your card details. RevenueCat, our subscription provider, receives your MyQuarter user ID when you sign in. If you subscribe, it also receives the plan you bought and its dates and status, so that the app knows you have access. We keep your subscription status with your account.</p>
 
 <h2 id="emails-and-notifications">Emails and notifications</h2>
-<p>Account emails, such as password resets, are sent by our sign-in provider, Supabase.</p>
+<p>Account emails, such as password resets, are sent for us by Supabase, our sign-in provider, through Gmail (Google).</p>
 <p>Reminder emails: if you start a free trial, we send one email about 3 days before it ends, so you are not charged by surprise. It is sent through Gmail (Google).</p>
 <p>Notifications: if you allow them, the app's reminders (the weekly review, closing your day, a habit at risk) are scheduled by the app on your iPhone or Mac, from the notification choices in Settings, and shown by iOS or macOS. Each device asks for permission separately and shows no reminders until you allow it. Nothing is sent to a server to deliver them, and no push service is used. A habit reminder shows the habit's name, so it can appear on your lock screen or in Notification Centre. Signing out or deleting your account removes them from that device.</p>
 <p>If you test MyQuarter through TestFlight, on iPhone or Mac, Apple shares with us the crash reports and the feedback you choose to send through TestFlight, under Apple's own terms. If you install MyQuarter from the App Store and have chosen in your device's settings to share analytics with app developers, Apple may also share crash reports with us.</p>
@@ -205,7 +205,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-r
   <li>Google (Gemini API): the AI features in older versions of the app, until they are updated.</li>
   <li>PostHog: product analytics, linked to your name and email address, and crash and error reports, on its United States cloud.</li>
   <li>RevenueCat: your MyQuarter user ID and, if you subscribe, your subscription status and purchase history.</li>
-  <li>Google (Gmail): sends the trial reminder email.</li>
+  <li>Google (Gmail): sends account emails and the trial reminder email.</li>
   <li>Google or Apple: sign-in, only if you choose to sign in with them.</li>
   <li>Apple: TestFlight crash reports and feedback, if you test MyQuarter through TestFlight, and App Store crash reports if you choose to share them.</li>
 </ul>
